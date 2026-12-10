@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VANG — 8 Ball Pool Mod Menu</title>
+<style>
+:root{--bg:#0d0f14;--card:#161a22;--gold:#f5c542;--txt:#e8eaf0;--mut:#8b93a7;--ok:#3ddc84;--bad:#ff5470;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:var(--bg);color:var(--txt);min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:28px;letter-spacing:2px}
+.gold{color:var(--gold)}
+.sub{color:var(--mut);margin:6px 0 24px;font-size:14px}
+.card{background:var(--card);border:1px solid #232a38;border-radius:14px;padding:20px;margin-bottom:16px}
+/* login gate */
+#gate .logo{font-size:40px;text-align:center;margin-bottom:4px}
+#gate h1{text-align:center}
+#gate .sub{text-align:center}
+input{width:100%;padding:13px 14px;margin:8px 0;background:#0f1218;border:1px solid #2a3242;border-radius:10px;color:var(--txt);font-size:15px}
+input:focus{outline:none;border-color:var(--gold)}
+button{width:100%;padding:13px;border:none;border-radius:10px;background:var(--gold);color:#151515;font-weight:700;font-size:15px;cursor:pointer;letter-spacing:1px}
+button:hover{filter:brightness(1.08)}
+.msg{font-size:13px;margin-top:10px;text-align:center;min-height:18px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+#app{display:none}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.pill{background:#1d2330;border:1px solid #2c3546;border-radius:20px;padding:4px 12px;font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px}
+.opt{background:#10141c;border:1px solid #262e3e;border-radius:12px;padding:14px}
+.opt b{display:block;font-size:14px;margin-bottom:4px}
+.opt span{font-size:12px;color:var(--mut)}
+.switch{position:relative;width:42px;height:24px;float:right}
+.switch input{display:none}
+.switch i{position:absolute;inset:0;background:#2a3242;border-radius:20px;transition:.2s;cursor:pointer}
+.switch i:after{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#8b93a7;border-radius:50%;transition:.2s}
+.switch input:checked + i{background:var(--gold)}
+.switch input:checked + i:after{left:21px;background:#151515}
+.out{margin-top:6px}
+#salir{width:auto;padding:8px 16px;font-size:13px;background:#2a3242;color:var(--txt)}
+.foot{color:var(--mut);font-size:12px;text-align:center;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== ENTRADA: usuario + contraseña ===== -->
+  <div id="gate" class="card">
+    <div class="logo">🎱</div>
+    <h1>VANG <span class="gold">8 BALL POOL</span></h1>
+    <p class="sub">Mod Menu — entra con tu usuario y contraseña</p>
+    <input id="u" type="text" placeholder="Usuario (ej. v-max-88)" autocomplete="off">
+    <input id="p" type="password" placeholder="Contraseña">
+    <button id="btnEntrar">ENTRAR</button>
+    <div class="msg" id="gmsg"></div>
+  </div>
+
+  <!-- ===== APP (tras entrar) ===== -->
+  <div id="app">
+    <div class="card">
+      <div class="row">
+        <div>
+          <h1 style="font-size:20px">🎱 VANG <span class="gold">8 BALL POOL</span></h1>
+          <p class="sub" style="margin:4px 0 0" id="bienvenida">Bienvenido</p>
+        </div>
+        <button id="salir" onclick="salir()">Salir</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <b>Estado del menú</b>
+      <div class="grid">
+        <div class="opt"><b>Aim Perfecto</b><span>Puntería automática</span><label class="switch"><input type="checkbox" checked><i></i></label></div>
+        <div class="opt"><b>Tiros automáticos</b><span>Golpe ideal sin apuntar</span><label class="switch"><input type="checkbox" checked><i></i></label></div>
+        <div class="opt"><b>Monedas ilimitadas</b><span>Monedas infinitas</span><label class="switch"><input type="checkbox" checked><i></i></label></div>
+        <div class="opt"><b>Puntos ilimitados</b><span>Puntos por partida</span><label class="switch"><input type="checkbox"><i></i></label></div>
+        <div class="opt"><b>Todos los palos</b><span>Tacos desbloqueados</span><label class="switch"><input type="checkbox"><i></i></label></div>
+        <div class="opt"><b>Mensaje anti-ban</b><span>Ocultar mod al grabar</span><label class="switch"><input type="checkbox"><i></i></label></div>
+      </div>
+      <div class="out grid" style="grid-template-columns:1fr;margin-top:14px">
+        <button onclick="guardar()">💾 GUARDAR CONFIGURACIÓN</button>
+      </div>
+      <div class="msg ok" id="savemsg"></div>
+    </div>
+
+    <div class="card">
+      <b>Tu cuenta</b>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+        <div class="opt"><b>Usuario</b><span id="cu"></span></div>
+        <div class="opt"><b>Llave</b><span id="ck"></span></div>
+        <div class="opt"><b>Dispositivos</b><span id="cd"></span></div>
+        <div class="opt"><b>Vence</b><span id="cv"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot">VANG Keys — llaves generadas desde el bot de Telegram · 8 Ball Pool Mod</p>
+</div>
+
+<script>
+// Base de llaves de demo (las del bot de Telegram). En producción se valida
+// contra el backend api/v1/verify del servidor VANG.
+var LLAVES = [
+  {u:"v-max-88", p:"nova-rayo-12", k:"VANG-DEMO-MAXX-0001", d:3, v:"2027-01-09"},
+  {u:"v-luna-42", p:"kai-lux-77", k:"VANG-DEMO-LUNA-0002", d:5, v:"2027-03-09"}
+];
+
+var gate=document.getElementById('gate'), app=document.getElementById('app'), gmsg=document.getElementById('gmsg');
+
+function show(user){
+  var rec = user || JSON.parse(localStorage.getItem('vang_sesion')||'null');
+  if(!rec) return;
+  gate.style.display='none'; app.style.display='block';
+  document.getElementById('bienvenida').textContent='Bienvenido, '+rec.u;
+  document.getElementById('cu').textContent=rec.u;
+  document.getElementById('ck').textContent=rec.k;
+  document.getElementById('cd').textContent=rec.d+' dispositivos';
+  document.getElementById('cv').textContent=rec.v;
+}
+
+function entrar(){
+  var u=document.getElementById('u').value.trim();
+  var p=document.getElementById('p').value;
+  if(!u||!p){gmsg.textContent='Escribe usuario y contraseña';gmsg.className='msg bad';return;}
+  var rec=LLAVES.find(function(x){return x.u===u.toLowerCase()&&x.p===p;});
+  if(!rec){gmsg.textContent='Usuario o contraseña incorrectos. Revisa el mensaje del bot de Telegram.';gmsg.className='msg bad';return;}
+  localStorage.setItem('vang_sesion',JSON.stringify(rec));
+  gmsg.textContent=''; show(rec);
+}
+document.getElementById('btnEntrar').addEventListener('click',entrar);
+document.getElementById('p').addEventListener('keydown',function(e){if(e.key==='Enter')entrar();});
+
+function salir(){localStorage.removeItem('vang_sesion');app.style.display='none';gate.style.display='block';document.getElementById('u').value='';document.getElementById('p').value='';}
+
+function guardar(){
+  var m=document.getElementById('savemsg');
+  m.textContent='✔ Configuración guardada — se aplica al abrir el mod';
+  setTimeout(function(){m.textContent='';},3000);
+}
+
+// auto-login si ya hay sesión guardada
+show();
+</script>
+</body>
+</html>

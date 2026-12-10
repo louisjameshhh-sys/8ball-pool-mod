@@ -1,0 +1,93 @@
+{
+  "llaves": [
+    {
+      "n": 1,
+      "llave": "VANG-E5C4-6JWC-Q9VO",
+      "usuario": "v-m2026-4346",
+      "contrasena": "zen-max-95",
+      "dispositivos": 3,
+      "plan": "mensual",
+      "dias": 30,
+      "vencimiento": "2027-01-09",
+      "fecha": "2026-12-10 03:07",
+      "gratis": false,
+      "cliente": "12345",
+      "activa": true
+    },
+    {
+      "n": 2,
+      "llave": "VANG-PLFP-EEPB-USHU",
+      "usuario": "v-m2026-4347",
+      "contrasena": "luna-sky-49",
+      "dispositivos": 3,
+      "plan": "mensual",
+      "dias": 30,
+      "vencimiento": "2027-01-09",
+      "fecha": "2026-12-10 03:07",
+      "gratis": false,
+      "cliente": "12345",
+      "activa": true
+    },
+    {
+      "n": 3,
+      "llave": "VANG-Y1AM-7DU2-Z9MK",
+      "usuario": "v-m2026-1003",
+      "contrasena": "nova-nova-18",
+      "dispositivos": 3,
+      "plan": "mensual",
+      "dias": 30,
+      "vencimiento": "2027-01-09",
+      "fecha": "2026-12-10 03:38",
+      "gratis": false,
+      "cliente": "selftest-client",
+      "activa": true
+    },
+    {
+      "n": 4,
+      "llave": "VANG-OC3E-X9RB-QYIL",
+      "usuario": "v-t2026-1004",
+      "contrasena": "lux-sky-76",
+      "dispositivos": 3,
+      "plan": "trimestre",
+      "dias": 90,
+      "vencimiento": "2027-03-10",
+      "fecha": "2026-12-10 03:38",
+      "gratis": false,
+      "cliente": "selftest-client",
+      "activa": true
+    },
+    {
+      "n": 5,
+      "llave": "VANG-FSI6-VHS6-2445",
+      "usuario": "v-a2026-1005",
+      "contrasena": "nova-max-35",
+      "dispositivos": 3,
+      "plan": "anual",
+      "dias": 365,
+      "vencimiento": "2027-12-10",
+      "fecha": "2026-12-10 03:38",
+      "gratis": false,
+      "cliente": "selftest-client",
+      "activa": true
+    },
+    {
+      "n": 6,
+      "llave": "VANG-X3JR-6KAW-G2ZU",
+      "usuario": "v-a2026-1006",
+      "contrasena": "max-kai-32",
+      "dispositivos": 5,
+      "plan": "anual",
+      "dias": 365,
+      "vencimiento": "2027-12-10",
+      "fecha": "2026-12-10 03:38",
+      "gratis": true,
+      "cliente": "selftest-admin",
+      "activa": true
+    }
+  ],
+  "stock": {
+    "mensual": 22,
+    "trimestre": 14,
+    "anual": 9
+  }
+}
